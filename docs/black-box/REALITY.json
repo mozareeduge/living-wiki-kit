@@ -1,0 +1,156 @@
+{
+  "schema": "reality/1",
+  "mission": "M-113 U1 - Living Wiki Kit black-box wikis",
+  "author": "claude-opus-5-5 worker (M-113.1, lwk-black-box worktree)",
+  "owner_words": [
+    "in all my wikis, i need to be able to use them as a black-box, so you can fully intake anything i gave, just in meta-data it is clear that i commented/corrected/modified/.. anything or not. Later when in usage of the wiki something was problemed, it must be tracable into the wiki - objects reitrived from -> toward the verbatim of intake ---> so that if I asked for change something or mentioned a wrong thing in the data, this is a part of the process of all wikis to capture that and make it effective - wikis are extended minds, with huge intakes, it is obvious that I cannot check manually all of them.",
+    "i don't need archived product wiki to be updated, keep archived product wiki just as a historical archive / on other wikis; including intermedia wiki too, you have my expicit APPROVAL to remove that necessity for my acceptance, it is not NECESSARY - my comments or correction or approval or anything is additions, valuable data --- what are the functionalities of wikis? you must not ignore the functionality-anchored in REALITY of needs and problems. if you see living-wiki-kit -- you understand better what is wiki for me, and why i have these wikis."
+  ],
+  "evidence_today": {
+    "measured_at": "2026-11-17",
+    "how": "read-only git/find over the 6 instance folders (raw output in .mission-evidence/M-113.1.txt)",
+    "primary-wiki": "on main, clean; 6 local branches never merged into main incl. intake/2026-11-11--beat-decay-poetics (2 commits) and rescue/2026-11-15--oct-uncommitted-work (3); owner_touch on 0 records; no CORRECTIONS register; CHANGE_LEDGER 5 rows",
+    "casebook-wiki": "on main, clean; no ledger, no owner_touch, no corrections register",
+    "my-wiki": "checked out on intake/2026-11-03--drive-takeout-reconciliation with 2025 uncommitted paths: two weeks of intake not in the live state",
+    "softfin-product-wiki": "on main, clean; 33 files already mention owner_touch, 1 CORRECTIONS file: the instance improvised the field before the kit had it",
+    "anja-wiki": "checked out on intake/2026-10-31--om591-rehearsal-online-simulation (1 commit ahead) with 34 uncommitted paths",
+    "mozare-intermedia-wiki": "checked out on intake/2026-11-06--visible-compositing (2 commits ahead) with 267 uncommitted paths",
+    "kit": "1.5.0 ingest makes source records status pending-registration 'for you to review'; OM-888 ledger gives trace + retract/supersede rows but the owner's words are not kept verbatim, the derived record is not changed, and no field on the record says he touched it"
+  },
+  "needs": [
+    {
+      "id": "N1",
+      "verbatim": "you can fully intake anything i gave ... you have my expicit APPROVAL to remove that necessity for my acceptance",
+      "source": "owner OM-938 / OM-939, 17 Nov 2026; wiki-black-box.md rule 1",
+      "situation": "the owner hands a file or note to one of his wikis (mozare, casebook, my-wiki, softfin, anja, intermedia) from a chat or the inbox, then days later asks an agent about it.",
+      "today": "Intake sits on parked intake/* branches or thousands of uncommitted paths (my-wiki 2025, intermedia 267, anja 34) or as pending-registration records waiting for a review he never does; the next agent search does not see it.",
+      "success_in_reality": "The same day, with no action from him, the new material is on main in the live wiki, committed, and a search from any agent returns it.",
+      "probe": "In a fresh instance, run the one intake command on a new file; then git branch/status shows main with no pending change, and wiki search for a phrase of the file returns its record id.",
+      "metric": "files given -> searchable on main in the same run without owner action: 100%; intake branches left unmerged after a run: 0",
+      "surface": "file"
+    },
+    {
+      "id": "N2",
+      "verbatim": "just in meta-data it is clear that i commented/corrected/modified/.. anything or not ... my comments or correction or approval or anything is additions, valuable data",
+      "source": "owner OM-938 / OM-939; wiki-black-box.md rule 2",
+      "situation": "An agent (or the owner later) reads a record in his wiki and must know how much of it the owner himself has seen or changed, without asking him.",
+      "today": "No record in 5 of 6 wikis says whether he touched it; Softfin improvised its own field; his approvals live in chat logs and are lost as evidence.",
+      "success_in_reality": "Every source, object and claim record shows owner_touch (none / commented / corrected / modified / accepted) with date and the capture id holding his words; a bad value is caught by the validator.",
+      "probe": "Intake a file -> record has owner_touch none; apply a correction -> owner_touch corrected with date and capture id; put an invalid value -> wiki_validate reports an error.",
+      "metric": "records with a valid owner_touch after migration: 100%; invalid values reaching main: 0",
+      "surface": "file"
+    },
+    {
+      "id": "N3",
+      "verbatim": "when in usage of the wiki something was problemed, it must be tracable into the wiki - objects reitrived from -> toward the verbatim of intake",
+      "source": "owner OM-938; wiki-black-box.md rule 3; SYSTEM_DESIGN §2.4 route",
+      "situation": "An agent answers the owner from a wiki and part of the answer is wrong; he or the agent needs to find which record caused it and what he originally gave.",
+      "today": "OM-888 wiki_trace exists but search and context packs do not hand the trace route with the answer, so agents cite prose without ids and the walk back must be rebuilt by hand.",
+      "success_in_reality": "Every answer path (search, context pack, trace) names the record ids it used, and each id walks object -> claim -> source record -> _originals path with sha256 re-checked and a locator.",
+      "probe": "In a fresh instance, search a phrase; take the returned id; trace it; the trace lists the source record, the _originals path, sha256 state verified and the extracted-text locator.",
+      "metric": "answer hits carrying a resolvable record id: 100%; traces ending at a verified sha256 original: 100% for records with sources",
+      "surface": "api"
+    },
+    {
+      "id": "N4",
+      "verbatim": "if I asked for change something or mentioned a wrong thing in the data, this is a part of the process of all wikis to capture that and make it effective",
+      "source": "owner OM-938; wiki-black-box.md rule 4",
+      "situation": "In any chat, the owner says 'X is wrong, it is Y' about something an agent told him from a wiki.",
+      "today": "Agents either do nothing, open a ticket, or append a retract row that marks the record but leaves the wrong text in place; his exact words are not kept as evidence; the next answer can repeat the error.",
+      "success_in_reality": "One command/tool keeps his words verbatim as a capture, changes the target record in place (never _originals), sets owner_touch corrected, logs open->fixed in CORRECTIONS.jsonl with the commit, and the next search returns the corrected text.",
+      "probe": "In a fresh instance, run wiki_correct with 'the year is wrong, it is 2021' on a claim; the claim text changes, owner_touch corrected, a CORRECTIONS.jsonl row has state fixed + commit, the capture holds the words verbatim, _originals bytes unchanged.",
+      "metric": "owner corrections that reach the live record in the same run: 100%; corrections left open without a reason: 0",
+      "surface": "cli"
+    },
+    {
+      "id": "N5",
+      "verbatim": "what are the functionalities of wikis? you must not ignore the functionality-anchored in REALITY of needs and problems ... I cannot check manually all of them",
+      "source": "owner OM-939; SYSTEM_DESIGN §1-2, §5; wiki-black-box.md 'Still holds' + rule 5",
+      "situation": "the owner keeps these wikis for years as extended minds: frozen originals, history of how ideas changed, contradictions kept, readable without any single tool; removing the review gate must not quietly destroy these.",
+      "today": "The approval gate was also the only quality check people pointed at; without a replacement, speed could drop authority tiers, lose originals or smooth contradictions.",
+      "success_in_reality": "After the change, originals stay byte-identical, authority tiers stay as labels, contradictions stay as records, every change is stamped in git and the ledger, and validators (not his reading) block a broken state from main.",
+      "probe": "Run the kit's full test suite and wiki_validate; the end-to-end test checks _originals sha256 before/after and that a correction contradicting the original keeps the original and shows both in the trace.",
+      "metric": "SYSTEM_DESIGN §2 functions kept: all except the human-approval gate; _originals bytes changed by any tool: 0",
+      "surface": "file"
+    }
+  ],
+  "frozen": {
+    "at": "2026-11-17T12:38:41",
+    "needs_sha": "cda1da82762c2d3baf6ae145f46e3d161a9dae5c4fddd652e4619f6d182b3ffe",
+    "changes": [
+      {
+        "at": "2026-11-17",
+        "from_sha": "18367437f34296baa0bbd2ab64d2e8f0035bc164ba282769ac9ae46158cf345b",
+        "to_sha": "cda1da82762c2d3baf6ae145f46e3d161a9dae5c4fddd652e4619f6d182b3ffe",
+        "reason": "kit-independence rule (owner 2026-10-13): personal wiki names replaced by neutral labels in evidence text; no need, probe or metric changed"
+      }
+    ]
+  },
+  "design": "DESIGN.md",
+  "r1_report": "R1.round4.raw.md",
+  "build_artifacts": [
+    "../../scripts/gov_kernel/blackbox.py",
+    "../../scripts/wiki_correct.py",
+    "../../scripts/wiki_intake_live.py",
+    "../../scripts/check_black_box.py",
+    "../../scripts/migrate_black_box.py",
+    "../../tests/test_black_box.py"
+  ],
+  "r1": {
+    "N1": {
+      "verdict": "met",
+      "why": "round-4 independent reader verdict yes; see R1.round4.raw.md",
+      "checked_by": "claude-sonnet-5-5 fresh claude -p reader",
+      "checked_at": "2026-11-17T12:43:21+03:30",
+      "design_part": "§5 + §7b.1/2/3/10",
+      "walkthrough": "file given -> wiki_intake_live -> worktree of main if needed -> one commit on main -> land checkout -> search hit",
+      "failure_risks": "validators red -> bytes kept in 01-inbox/drop + open row; side-branch conflict -> searchable:false in receipt",
+      "evidence": "R1.round4.raw.md (verdict yes)",
+      "independent_reader": "claude-sonnet-5-5 fresh claude -p"
+    },
+    "N2": {
+      "verdict": "met",
+      "why": "round-4 independent reader verdict yes; see R1.round4.raw.md",
+      "checked_by": "claude-sonnet-5-5 fresh claude -p reader",
+      "checked_at": "2026-11-17T12:43:21+03:30",
+      "design_part": "§2 + §7b.5/9",
+      "walkthrough": "intake writes none; wiki_correct writes corrected+_at+_ref; check_black_box errors on bad value",
+      "failure_risks": "legacy improvised values outside enum listed, not rewritten",
+      "evidence": "R1.round4.raw.md (verdict yes)",
+      "independent_reader": "claude-sonnet-5-5 fresh claude -p"
+    },
+    "N3": {
+      "verdict": "met",
+      "why": "round-4 independent reader verdict yes; see R1.round4.raw.md",
+      "checked_by": "claude-sonnet-5-5 fresh claude -p reader",
+      "checked_at": "2026-11-17T12:43:21+03:30",
+      "design_part": "§3 + §7b.6",
+      "walkthrough": "search hit -> trace_ref -> wiki_trace -> route + locator + sha256 verified",
+      "failure_risks": "agents may still omit ids in prose; trace_ref makes it one call",
+      "evidence": "R1.round4.raw.md (verdict yes)",
+      "independent_reader": "claude-sonnet-5-5 fresh claude -p"
+    },
+    "N4": {
+      "verdict": "met",
+      "why": "round-4 independent reader verdict yes; see R1.round4.raw.md",
+      "checked_by": "claude-sonnet-5-5 fresh claude -p reader",
+      "checked_at": "2026-11-17T12:43:21+03:30",
+      "design_part": "§4 + §7b.3/7/8",
+      "walkthrough": "his words -> new original + source -> record fixed -> owner_touch corrected -> CORRECTIONS open->fixed",
+      "failure_risks": "OLD text not found / ambiguous find -> row open with reason, exit 2",
+      "evidence": "R1.round4.raw.md (verdict yes)",
+      "independent_reader": "claude-sonnet-5-5 fresh claude -p"
+    },
+    "N5": {
+      "verdict": "met",
+      "why": "round-4 independent reader verdict yes; see R1.round4.raw.md",
+      "checked_by": "claude-sonnet-5-5 fresh claude -p reader",
+      "checked_at": "2026-11-17T12:43:21+03:30",
+      "design_part": "§1 table + §7",
+      "walkthrough": "only §2.5 approval gate removed; originals sha256 before==after; contradiction keeps original",
+      "failure_risks": "direct edits bypassing tools: caught by check_black_box in wiki_validate",
+      "evidence": "R1.round4.raw.md (verdict yes)",
+      "independent_reader": "claude-sonnet-5-5 fresh claude -p"
+    }
+  }
+}

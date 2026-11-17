@@ -128,3 +128,9 @@ and land it first.
 3. This file
 4. `HOME.md` (entry page)
 5. `RUNBOOK_WEB_CAPTURE.md` (citing live web sources into checksummed derivatives)
+
+## Black-box wikis (1.6.0, owner OM-938)
+- Intake goes straight to `main` with `scripts/wiki_intake_live.py`; never park on a branch, never wait for owner approval.
+- Every source/object/claim record carries `owner_touch` (`none` unless he commented/corrected/modified/accepted it) + `_at` + `_ref`.
+- Every answer names its record ids (`trace_ref`) so `wiki_trace` can walk to the verbatim original.
+- When he says something is wrong or should change, in any chat, run `wiki_correct` (CLI or MCP) in the same turn with his words verbatim; never ask him to confirm. If it cannot apply, it stays open in `CORRECTIONS.jsonl` with a reason for the next agent.

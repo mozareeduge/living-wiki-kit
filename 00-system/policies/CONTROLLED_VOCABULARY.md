@@ -110,3 +110,15 @@ when an existing value cannot describe a recurring real condition.
 | registered | Adjudicated, provenance-complete, part of the corpus of record |
 | pending-registration | Held, intended for registration, not yet adjudicated |
 | reference-shelf | Held deliberately as background; never intended for the corpus of record |
+
+## owner_touch (black-box 1.6.0)
+
+| value | meaning |
+|---|---|
+| `none` | the owner has not commented on, corrected, modified or accepted this record |
+| `commented` | he commented; his words are a source (`owner_touch_ref`) |
+| `corrected` | he said it was wrong; the record was fixed in place from his words |
+| `modified` | he edited it himself |
+| `accepted` | he explicitly said it is right (never inferred) |
+
+Any value other than `none` needs `owner_touch_at` (date) and `owner_touch_ref` (source id, or `legacy:pre-1.6`).

@@ -3,6 +3,23 @@
 Release history. The registers (`CORPUS_STATE.json`) stay live truth for
 counts; this file records what each kit version changed and why.
 
+## 1.6.0 (unreleased) — black-box wikis: give it anything, fix it by saying so
+
+- **Material is live the same run.** `scripts/wiki_intake_live.py FILE` (or `--inbox`) freezes the
+  original, makes the source record, runs validators and commits on `main`, then reindexes. A
+  checkout parked on another branch is landed first; nothing waits for the owner.
+- **Every record says whether the owner touched it.** `owner_touch: none|commented|corrected|modified|accepted`
+  with `owner_touch_at` and `owner_touch_ref` (the source holding his words). New intake is `none`.
+  `scripts/check_black_box.py` (registered validator `black_box`) rejects bad or half-filled values.
+- **Every answer walks back to the bytes.** Search hits carry `trace_ref`; `wiki_trace` now returns the
+  route record -> source -> original, the source's `owner_touch`, and a locator (extracted text, line).
+- **"This is wrong, it is Y" fixes the wiki.** `scripts/wiki_correct.py` / MCP `wiki_correct` keeps his
+  words verbatim as a new original + author-confirmation source, edits the derived record in place
+  (old wording kept as "superseded wording"), sets `owner_touch`, and logs
+  `00-system/registers/CORRECTIONS.jsonl` open -> fixed with the commit. Originals never change.
+- **Existing wikis move with one command.** `scripts/migrate_black_box.py` (dry run by default,
+  `--apply`, `--land`). Plan per instance: `docs/black-box/ROLLOUT.md`. Decision: `docs/adr/0001-black-box-wikis.md`.
+
 ## 1.5.0 — files in, exact passages out, from any device
 
 - **Add a file and keep it exact.** Give the wiki a PDF, Word, PowerPoint,

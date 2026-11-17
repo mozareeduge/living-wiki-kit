@@ -634,6 +634,34 @@ def _parse_bind(bind_str: str) -> tuple[str, int]:
     return host, port
 
 
+# Black-box 1.6.0 (OM-938): the owner's "this is wrong, it is Y" is captured verbatim and fixed in place.
+def tool_wiki_correct(args: dict[str, Any]) -> str:
+    from gov_kernel.blackbox import BlackBoxError, correct
+    try:
+        out = correct(ROOT, words=str(args.get("words", "")), stamp=args.get("stamp") or {},
+                      target=args.get("target"), find=args.get("find"), replace=args.get("replace"),
+                      with_=args.get("with"), set_values=args.get("set") or None,
+                      touch=str(args.get("touch") or "corrected"), qmd=bool(args.get("qmd", True)))
+    except Exception as exc:  # noqa: BLE001 - report, never crash the server
+        return json.dumps({"ok": False, "error": str(exc)})
+    return json.dumps(out, ensure_ascii=False, default=str)
+
+
+REGISTRY.register(ToolDefinition(
+    name="wiki_correct",
+    description=("The owner said something from this wiki is wrong or should change. Pass his words verbatim, "
+                 "the record id from the answer's trace_ref (or find: the wrong text) and the fix (replace/with "
+                 "and/or set). His words become a new original + author-confirmation source; the record is fixed "
+                 "in place with owner_touch, the old wording stays visible, CORRECTIONS.jsonl goes open->fixed, "
+                 "commit + reindex. Never edits _originals. Do it in the same turn; never ask him to approve."),
+    input_schema={"type": "object", "properties": {
+        "words": {"type": "string"}, "target": {"type": "string"}, "find": {"type": "string"},
+        "replace": {"type": "string"}, "with": {"type": "string"}, "set": {"type": "object"},
+        "touch": {"type": "string", "enum": ["corrected", "commented", "modified", "accepted"]},
+        "stamp": {"type": "object"}}, "required": ["words", "stamp"]},
+    fn=tool_wiki_correct, profile="capture", is_write=True))
+
+
 def main() -> int:
     global ACTIVE_PROFILE
     ap = argparse.ArgumentParser(description="Living Wiki governance MCP server.")

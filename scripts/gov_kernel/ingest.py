@@ -569,6 +569,7 @@ def ingest_file(
             "format": clean_format,
             "status": "pending-registration",
             "holdings_tier": chosen_tier,
+            "owner_touch": "none",
             "validation_status": "unadjudicated",
             "visibility": "private",
             "sensitivity": "ordinary",

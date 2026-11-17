@@ -242,7 +242,31 @@ def _rows_for(rows: list[dict[str, Any]], keys: set[str]) -> list[dict[str, Any]
             or keys & {s.get("path") for s in r.get("sources", [])}]
 
 
-def trace(root: pathlib.Path, ref: str, max_sources: int = 40) -> dict[str, Any]:
+def _touch(fm: dict[str, Any]) -> Any:
+    """Black-box 1.6: did the owner touch this record (none/commented/corrected/modified/accepted)."""
+    v = fm.get("owner_touch")
+    if v is None:
+        return None
+    if str(v) == "none":
+        return "none"
+    return {"state": str(v), "at": _str(fm.get("owner_touch_at")), "ref": fm.get("owner_touch_ref")}
+
+
+def _locator(root: pathlib.Path, sfm: dict[str, Any], quote: str | None) -> dict[str, Any]:
+    """Where in the verbatim text to look: extracted text (or the original when it is text) + lines."""
+    rel = sfm.get("extracted_text_path") or sfm.get("original_path")
+    loc: dict[str, Any] = {"extracted_text": rel, "lines": None}
+    p = root / str(rel) if rel else None
+    if p is not None and p.is_file() and p.suffix.lower() in {".md", ".txt"}:
+        lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+        loc["lines"] = [1, len(lines)]
+        if quote:
+            hit = next((i for i, ln in enumerate(lines, 1) if quote in ln), None)
+            loc["quote_line"] = hit
+    return loc
+
+
+def trace(root: pathlib.Path, ref: str, max_sources: int = 40, quote: str | None = None) -> dict[str, Any]:
     """One hit (record id or path) -> page -> verbatim sources -> ledger rows."""
     ref = str(ref).strip()
     canon, prov = _index(root, "canonical"), _index(root, "provenance")
@@ -282,17 +306,20 @@ def trace(root: pathlib.Path, ref: str, max_sources: int = 40) -> dict[str, Any]
                     files.append(_verify(root, art, digest))
         if sfm.get("extracted_text_path"):
             files.append({**_verify(root, sfm.get("extracted_text_path"), None), "role": "extracted-text"})
+        locator = _locator(root, sfm, quote)
         sources.append({
             "id": sid, "via": via, "record_path": srel, "title": sfm.get("title"), "status": sfm.get("status"),
             "sha256": sfm.get("sha256"), "verbatim": files,
-            "made_by": sfm.get("made_by"),
+            "made_by": sfm.get("made_by"), "owner_touch": _touch(sfm), "locator": locator,
             "changes": _rows_for(rows, {sid, srel}),
             "corrections": corrections.get(sid, []) + corrections.get(srel, []),
         })
     page_corrections = [c for k in keys for c in corrections.get(k, [])]
     return {
         "ok": True,
+        "route": _route(rid or rel, sources),
         "record": {"id": rid or None, "path": rel, "title": fm.get("title"), "type": fm.get("type"),
+                   "owner_touch": _touch(fm),
                    "status": fm.get("status"), "updated": _str(fm.get("updated")),
                    "last_commit": _last_commit(root, rel)},
         "correction_state": _state(page_corrections),
@@ -302,6 +329,16 @@ def trace(root: pathlib.Path, ref: str, max_sources: int = 40) -> dict[str, Any]
         "how_to_correct": ("Say wrong / outdated / not-needed at any hop (record or source id); "
                            "an agent appends a retract or supersede row. Nothing is deleted."),
     }
+
+
+def _route(start: str, sources: list[dict[str, Any]]) -> list[str]:
+    """answer id -> (via page) -> first source id -> its verbatim original path."""
+    if not sources:
+        return [start]
+    s = sources[0]
+    hops = [start] + ([s["via"]] if s.get("via") else []) + ([s["id"]] if s["id"] != start else [])
+    orig = next((f.get("path") for f in s.get("verbatim", []) if f.get("path") and f.get("role") != "extracted-text"), None)
+    return hops + ([orig] if orig else [])
 
 
 def _str(v: Any) -> Any:
@@ -316,9 +353,22 @@ def _state(corrections: list[dict[str, Any]]) -> str:
     return "in-force"
 
 
+def _id_for_path(root: pathlib.Path, rel: str) -> str:
+    p = root / rel
+    if rel and p.is_file() and p.suffix.lower() == ".md":
+        try:
+            return str(load_markdown_frontmatter(p)[0].get("id") or rel)
+        except Exception:  # noqa: BLE001
+            return rel
+    return rel
+
+
 def annotate_hits(root: pathlib.Path, hits: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Mark search hits that the owner has corrected, so an answer never leans on them unawares."""
     corrections = active_corrections(read_ledger(root))
+    for h in hits:  # black-box 1.6: every hit names the id an answer cites and wiki_trace walks
+        h.setdefault("trace_ref", str(h.get("record_id") or h.get("source_ref", "")).removeprefix("rec:")
+                     or _id_for_path(root, str(h.get("path") or "")))
     if not corrections:
         return hits
     for h in hits:

@@ -10,6 +10,16 @@
         "scripts/check_against_baseline.py"
       ],
       "output_format": "text"
+    },
+    {
+      "authority": "black-box wiki gate (owner_touch, corrections register)",
+      "autodiscovered": false,
+      "check_id": "black_box",
+      "command": [
+        "python",
+        "scripts/check_black_box.py"
+      ],
+      "output_format": "text"
     }
   ]
 }
