@@ -4,6 +4,8 @@ description: Run the manifest-accounted full-corpus reconciliation required befo
 disable-model-invocation: true
 ---
 
+Every answer from or write to this wiki follows the black-box rule: read `C:/Users/Zarinpal/Documents/08 Agents/Jimmy/jimmy-doctor/references/wiki-black-box.md` first.
+
 # Full-Corpus Reconciliation
 
 Current baseline: read the live source count and snapshot id from
