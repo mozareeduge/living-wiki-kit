@@ -25,7 +25,7 @@ to every wiki instantiated from this kit.
    `/wiki-reconcile`, `/wiki-write`, `/wiki-validate`, `/wiki-handoff`.
 8. Apply a supplied content change only through its `PATCH_MANIFEST.json`.
    Do not broaden its scope.
-9. Work on a branch. Do not force-push. Do not commit credentials, models,
+9. Intake goes straight to `main` (see Black-box wikis below); use a short branch only for code or schema changes, then merge once the gates pass. Do not force-push. Do not commit credentials, models,
    caches, local indexes, backups, or machine-specific paths.
 10. Before claiming success, show exact commands and decisive results. At
     minimum run:
