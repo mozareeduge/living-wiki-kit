@@ -743,9 +743,12 @@ def validate(full: bool) -> list[str]:
     check_register_policies(ROOT, state, errors)
 
     ids: dict[str, str] = {}
+    # Received Markdown is immutable source data, not a governed wiki page.
+    # Holdings and the manifest checksum loop below still validate originals.
     md_files = [
         p for p in ROOT.rglob("*.md")
         if not is_ignored_rel(p.relative_to(ROOT).as_posix())
+        and not p.relative_to(ROOT).as_posix().startswith("_originals/")
     ]
     no_frontmatter_allowed = {
         "README.md", "CLAUDE.md", "AGENTS.md", "SETUP_GUIDE_WINDOWS.md",
