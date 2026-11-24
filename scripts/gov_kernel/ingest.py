@@ -33,6 +33,11 @@ MIME_TABLE = {
     ".md": "text/markdown",
     ".markdown": "text/markdown",
     ".csv": "text/csv",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".gif": "image/gif",
 }
 
 SUPPORTED_EXTENSIONS = set(_to_md.HANDLERS.keys())

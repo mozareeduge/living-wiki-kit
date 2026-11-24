@@ -14,6 +14,7 @@ import argparse, json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from _bb_cli import add_stamp, stamp  # noqa: E402
 from gov_kernel.blackbox import BlackBoxError, intake_live  # noqa: E402
+from gov_kernel.ingest import IngestError  # noqa: E402
 
 
 def main(argv=None) -> int:
@@ -35,7 +36,7 @@ def main(argv=None) -> int:
     for f in files:
         try:
             out = intake_live(root, f, stamp=stamp(a), title=a.title, qmd=not a.no_qmd)
-        except (BlackBoxError, ValueError) as exc:
+        except (BlackBoxError, IngestError, ValueError) as exc:
             out = {"ok": False, "file": str(f), "error": str(exc)}
         bad += not out.get("ok")
         print(json.dumps(out, ensure_ascii=False, default=str))

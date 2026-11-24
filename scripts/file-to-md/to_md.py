@@ -181,6 +181,10 @@ def from_text(src):
     return src.read_text(encoding="utf-8", errors="replace").strip(), "passthrough", "", False
 
 
+def from_image(src):
+    return "", "image-held", "", True
+
+
 HANDLERS = {
     ".pdf": from_pdf, ".epub": from_pdf,
     ".docx": from_docx,
@@ -188,6 +192,8 @@ HANDLERS = {
     ".xlsx": from_xlsx, ".csv": from_text,
     ".html": from_html, ".htm": from_html,
     ".txt": from_text, ".md": from_text, ".markdown": from_text,
+    ".png": from_image, ".jpg": from_image, ".jpeg": from_image,
+    ".webp": from_image, ".gif": from_image,
 }
 REFUSED = {
     ".doc": "legacy .doc - export to .docx and retry",
