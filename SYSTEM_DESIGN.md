@@ -2,11 +2,11 @@
 id: kit-system-design
 type: system-document
 title: "Living Wiki Kit — Operational System Design"
-system_version: "1.5.0"
+system_version: "1.6.0"
 schema_version: "1.0.0"
 status: operational-release
 created: 2026-09-10
-updated: 2026-09-10
+updated: 2026-11-30
 source_of_truth: true
 ---
 

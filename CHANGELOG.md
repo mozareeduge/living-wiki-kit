@@ -3,7 +3,7 @@
 Release history. The registers (`CORPUS_STATE.json`) stay live truth for
 counts; this file records what each kit version changed and why.
 
-## 1.6.0 (unreleased) — black-box wikis: give it anything, fix it by saying so
+## 1.6.0 — black-box wikis: give it anything, fix it by saying so
 
 - **Material is live the same run.** `scripts/wiki_intake_live.py FILE` (or `--inbox`) freezes the
   original, makes the source record, runs validators and commits on `main`, then reindexes. A

@@ -36,8 +36,16 @@ registers.
 
 ## Kit version
 
-`1.5.0` — files in, exact passages out. Add a PDF, Word, EPUB or other
-file and the original is kept exact; ask a question and get the exact
+`1.6.0` — black-box wikis. Material goes live in the same run
+(`wiki_intake_live`), every record says whether the owner touched it
+(`owner_touch`), every answer walks back to the bytes (`trace_ref` and
+`wiki_trace` with route and locator), and "this is wrong, it is Y" fixes the
+record in place (`wiki_correct`) while keeping his words and the original
+bytes. Existing wikis move with `migrate_black_box.py` (dry run by default).
+See `docs/black-box/DESIGN.md`.
+
+Before that, `1.5.0` — files in, exact passages out. Add a PDF, Word, EPUB or
+other file and the original is kept exact; ask a question and get the exact
 passages, each with its source, position and authority; model notes help
 search but are always marked non-evidence; retries never write twice; the
 server also runs over HTTP (read-only remotely until sign-in ships). See
