@@ -4,7 +4,7 @@ description: Preserve and register new source artifacts, update corpus memory, a
 disable-model-invocation: true
 ---
 
-Every answer from or write to this wiki follows the black-box rule: read `C:/Users/Zarinpal/Documents/08 Agents/Jimmy/jimmy-doctor/references/wiki-black-box.md` first.
+Every answer from or write to this wiki follows the black-box rule: read `wiki-black-box.md` in your agent's rule pack first.
 
 # Wiki Intake
 
