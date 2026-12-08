@@ -1,4 +1,4 @@
-# Example: why did checkout improve?
+# Example: what changed at checkout?
 
 A small fictional example of the knowledge lifecycle. This is an editorial specimen, not a native wiki or a recorded software execution. The three text files are synthetic; their hashes are computed from the actual bytes.
 
