@@ -12,3 +12,6 @@ _proposals/patches/** -text -diff
 00-system/registers/ACCEPTED_EVIDENCE_INDEX.jsonl text eol=lf
 _proposals/records/** text eol=lf
 _proposals/adjudications/** text eol=lf
+# Launch specimen originals are hash-checked by docs/launch/specimen/verify.py;
+# keep their bytes exact on Windows checkouts, like _originals/.
+docs/launch/specimen/originals/** -text
